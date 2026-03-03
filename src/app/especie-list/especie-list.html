@@ -1,0 +1,50 @@
+<div class="container mt-4">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+      <h4 class="mb-0">
+        <i class="bi bi-list-ul me-2"></i> Lista de Especies
+      </h4>
+      <a routerLink="/especies/nueva" class="btn btn-light text-primary fw-bold">
+        <i class="bi bi-plus-circle me-1"></i> Nueva Especie
+      </a>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle text-center">
+          <thead class="table-dark">
+            <tr>
+              <th><i class="bi bi-flower2 me-1"></i> Nombre Común</th>
+              <th><i class="bi bi-book me-1"></i> Nombre Científico</th>
+              <th><i class="bi bi-tags me-1"></i> Categoría</th>
+              <th><i class="bi bi-shield-check me-1"></i> Estado de Conservación</th>
+              <th><i class="bi bi-chat-left-text me-1"></i> Observaciones</th>
+              <th><i class="bi bi-gear me-1"></i> Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let especie of especies" class="align-middle">
+              <td class="fw-semibold">{{ especie.nombreComun }}</td>
+              <td><i>{{ especie.nombreCientifico }}</i></td>
+              <td>{{ especie.categoria }}</td>
+              <td>{{ especie.estadoConservacion }}</td>
+              <td class="text-muted">
+                {{ especie.observaciones || 'Sin observaciones' }}
+              </td>
+              <td>
+                <a [routerLink]="['/especies/editar', especie.especieId]" 
+                   class="btn btn-sm btn-warning me-2">
+                  <i class="bi bi-pencil-square"></i> Editar
+                </a>
+
+                <button (click)="eliminar(especie.especieId)" 
+                        class="btn btn-sm btn-danger">
+                  <i class="bi bi-trash"></i> Eliminar
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

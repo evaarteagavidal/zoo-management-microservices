@@ -1,0 +1,90 @@
+<div class="card mt-4 shadow-sm mx-auto" style="max-width: 800px;">
+  <div class="card-header bg-primary text-white">
+    <h4 class="mb-0">
+      <i class="bi bi-capsule me-2"></i>
+      {{ editMode ? 'Editar Medicamento' : 'Nuevo Medicamento' }}
+    </h4>
+  </div>
+
+  <div class="card-body p-4">
+    <form (ngSubmit)="guardar()" name="medicamentoForm">
+
+      <!-- Nombre -->
+      <div class="mb-3">
+        <label for="nombre" class="form-label">
+          <i class="bi bi-capsule-pill me-2"></i> Nombre
+        </label>
+        <input type="text" id="nombre" class="form-control"
+               [(ngModel)]="medicamento.nombre" name="nombre" required>
+      </div>
+
+      <!-- Dosis -->
+      <div class="mb-3">
+        <label for="dosis" class="form-label">
+          <i class="bi bi-eyedropper me-2"></i> Dosis
+        </label>
+        <input type="text" id="dosis" class="form-control"
+               [(ngModel)]="medicamento.dosis" name="dosis" required>
+      </div>
+
+      <!-- Vía de Administración -->
+      <div class="mb-3">
+        <label for="viaAdministracion" class="form-label">
+          <i class="bi bi-diagram-3 me-2"></i> Vía de Administración
+        </label>
+        <input type="text" id="viaAdministracion" class="form-control"
+               [(ngModel)]="medicamento.viaAdministracion" name="viaAdministracion" required>
+      </div>
+
+      <!-- Fecha de Administración -->
+      <div class="mb-3">
+        <label for="fechaAdministracion" class="form-label">
+          <i class="bi bi-calendar-event me-2"></i> Fecha de Administración
+        </label>
+        <input type="date" id="fechaAdministracion" class="form-control"
+               [(ngModel)]="medicamento.fechaAdministracion" name="fechaAdministracion" required>
+      </div>
+
+      <!-- Observaciones -->
+      <div class="mb-3">
+        <label for="observaciones" class="form-label">
+          <i class="bi bi-card-text me-2"></i> Observaciones
+        </label>
+        <textarea id="observaciones" class="form-control"
+                  [(ngModel)]="medicamento.observaciones" name="observaciones">
+        </textarea>
+      </div>
+
+      <!-- Fecha de Registro -->
+      <div class="mb-3">
+        <label for="fechaRegistro" class="form-label">
+          <i class="bi bi-calendar-check me-2"></i> Fecha de Registro
+        </label>
+        <input type="date" id="fechaRegistro" class="form-control"
+               [(ngModel)]="medicamento.fechaRegistro" name="fechaRegistro" disabled>
+      </div>
+
+      <!-- Ficha Médica -->
+      <div class="mb-3">
+        <label for="fichaMedicaId" class="form-label">
+          <i class="bi bi-journal-medical me-2"></i> Ficha Médica (ID)
+        </label>
+        <input type="number" id="fichaMedicaId" class="form-control"
+               [(ngModel)]="medicamento.fichaMedicaId" name="fichaMedicaId" required>
+      </div>
+
+      <!-- Botones -->
+      <div class="d-flex justify-content-end mt-4">
+        <button type="submit" class="btn btn-success">
+          <i class="bi bi-save me-2"></i>
+          {{ editMode ? 'Actualizar' : 'Crear' }}
+        </button>
+
+        <button type="button" class="btn btn-secondary ms-2" (click)="cancelar()">
+          <i class="bi bi-x-circle me-2"></i> Cancelar
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

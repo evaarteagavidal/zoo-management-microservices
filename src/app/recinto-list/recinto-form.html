@@ -1,0 +1,120 @@
+<div class="container mt-4 px-4"> <!-- px-4 para que no esté pegado al sidebar -->
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white d-flex align-items-center">
+      <i class="bi bi-house-door-fill me-2"></i>
+      <h4 class="mb-0">{{ editMode ? 'Editar Recinto' : 'Crear Recinto' }}</h4>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="guardar()" #recintoForm="ngForm">
+
+        <!-- Nombre -->
+        <div class="mb-3">
+          <label class="form-label">Nombre</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-tag-fill"></i></span>
+            <input [(ngModel)]="recinto.nombre" name="nombre" class="form-control" placeholder="Nombre" required>
+          </div>
+        </div>
+
+        <!-- Tipo -->
+        <div class="mb-3">
+          <label class="form-label">Tipo</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-diagram-3-fill"></i></span>
+            <input [(ngModel)]="recinto.tipo" name="tipo" class="form-control" placeholder="Tipo" required>
+          </div>
+        </div>
+
+        <!-- Temperatura y Humedad -->
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Temperatura (°C)</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-thermometer-half"></i></span>
+              <input [(ngModel)]="recinto.temperatura" name="temperatura" type="number" class="form-control" placeholder="Temperatura">
+            </div>
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Humedad (%)</label>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-moisture"></i></span>
+              <input [(ngModel)]="recinto.humedad" name="humedad" type="number" class="form-control" placeholder="Humedad">
+            </div>
+          </div>
+        </div>
+
+        <!-- Frecuencia de limpieza -->
+        <div class="mb-3">
+          <label class="form-label">Frecuencia de limpieza</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-calendar-check-fill"></i></span>
+            <input [(ngModel)]="recinto.limpiezaFrecuencia" name="limpiezaFrecuencia" class="form-control" placeholder="Ej: Diario, Semanal, Mensual">
+          </div>
+        </div>
+
+        <!-- Observaciones -->
+        <div class="mb-3">
+          <label class="form-label">Observaciones</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-pencil-square"></i></span>
+            <textarea [(ngModel)]="recinto.observaciones" name="observaciones" class="form-control" rows="3" placeholder="Observaciones"></textarea>
+          </div>
+        </div>
+
+        <!-- Estado -->
+        <div class="mb-3">
+          <label class="form-label">Estado</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-toggle-on"></i></span>
+            <select [(ngModel)]="recinto.estado" name="estado" class="form-select">
+              <option value="Activo">Activo</option>
+              <option value="Inactivo">Inactivo</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Fecha Registro -->
+        <div class="mb-3">
+          <label for="fechaRegistro" class="form-label">Fecha Registro</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
+            <input type="date"
+                  id="fechaRegistro"
+                  class="form-control"
+                  [(ngModel)]="recinto.fechaRegistro"
+                  name="fechaRegistro"
+                  readonly>
+          </div>
+        </div>
+
+        <!-- Animal ID -->
+        <div class="mb-3">
+          <label class="form-label">ID del Animal</label>
+          <div class="input-group">
+            <span class="input-group-text">
+              <i class="bi bi-hash"></i>
+            </span>
+            <input type="number"
+                  [(ngModel)]="recinto.animalId"
+                  name="animalId"
+                  class="form-control"
+                  placeholder="Ingrese ID del animal"
+                  required>
+          </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-end">
+          <button type="submit" class="btn btn-success">
+            <i class="bi bi-save-fill me-1"></i> {{ editMode ? 'Actualizar' : 'Guardar' }}
+          </button>
+          <button type="button" class="btn btn-secondary ms-2" (click)="cancelar()">
+            <i class="bi bi-x-circle-fill me-1"></i> Cancelar
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

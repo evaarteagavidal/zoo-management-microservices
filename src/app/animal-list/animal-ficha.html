@@ -1,0 +1,179 @@
+<div class="container my-5" *ngIf="detalle">
+
+  <!-- ================= ENCABEZADO ================= -->
+  <div class="text-center mb-5">
+    <h2 class="fw-bold text-primary">
+      <i class="bi bi-clipboard2-pulse me-2"></i>
+      Detalle Completo de {{ detalle.animal.nombre }}
+    </h2>
+    <hr class="w-25 mx-auto">
+  </div>
+
+  <!-- ================= ANIMAL ================= -->
+  <div class="card shadow-sm border-0 rounded-4 mb-5">
+    <div class="card-body">
+      <h4 class="text-success mb-4">
+        <i class="bi bi-emoji-smile me-2"></i> Información del Animal
+      </h4>
+
+      <div class="row row-cols-1 row-cols-md-4 g-3">
+        <div class="col">
+          <label class="form-label small text-muted">Nombre</label>
+          <div class="form-control-plaintext fw-semibold">
+            {{ detalle.animal.nombre }}
+          </div>
+        </div>
+
+        <div class="col">
+          <label class="form-label small text-muted">Sexo</label>
+          <div class="form-control-plaintext">
+            {{ detalle.animal.sexo }}
+          </div>
+        </div>
+
+        <div class="col">
+          <label class="form-label small text-muted">Nacimiento</label>
+          <div class="form-control-plaintext">
+            {{ detalle.animal.fechaNacimiento | date:'dd/MM/yyyy' }}
+          </div>
+        </div>
+
+        <div class="col">
+          <label class="form-label small text-muted">Registro</label>
+          <div class="form-control-plaintext">
+            {{ detalle.animal.fechaRegistro | date:'dd/MM/yyyy' }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ESPECIE ================= -->
+  <div class="card shadow-sm border-0 rounded-4 mb-5" *ngIf="detalle.especie">
+    <div class="card-body">
+      <h4 class="text-primary mb-4">
+        <i class="bi bi-flower1 me-2"></i> Especie
+      </h4>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label small text-muted">Nombre Común</label>
+          <div class="form-control-plaintext fw-semibold">
+            {{ detalle.especie.nombreComun }}
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label small text-muted">Nombre Científico</label>
+          <div class="form-control-plaintext">
+            {{ detalle.especie.nombreCientifico }}
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label small text-muted">Estado</label>
+          <div class="form-control-plaintext">
+            {{ detalle.especie.estadoConservacion }}
+          </div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label small text-muted">Observaciones</label>
+          <div class="form-control-plaintext">
+            {{ detalle.especie.observaciones }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= EVOLUCIÓN ================= -->
+  <div class="card shadow-sm border-0 rounded-4 mb-5" *ngIf="detalle.evolucion">
+    <div class="card-body">
+      <h4 class="text-secondary mb-4">
+        <i class="bi bi-graph-up-arrow me-2"></i> Última Evolución
+      </h4>
+
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label small text-muted">Peso</label>
+          <div class="form-control-plaintext fw-semibold">
+            {{ detalle.evolucion.peso }} kg
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label small text-muted">Talla</label>
+          <div class="form-control-plaintext">
+            {{ detalle.evolucion.talla }} cm
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label small text-muted">Comportamiento</label>
+          <div class="form-control-plaintext">
+            {{ detalle.evolucion.comportamiento }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DIETAS ================= -->
+  <div class="mb-5">
+    <h4 class="text-info mb-4">
+      <i class="bi bi-egg-fried me-2"></i> Dietas
+    </h4>
+
+    <div *ngIf="detalle.dieta.length > 0; else sinDietas">
+      <div *ngFor="let d of detalle.dieta" class="card shadow-sm border-0 rounded-4 mb-3">
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <strong>{{ d.alimento }}</strong>
+            </div>
+            <div class="col-md-4">
+              Cantidad: {{ d.cantidad }}
+            </div>
+            <div class="col-md-4">
+              Frecuencia: {{ d.frecuencia }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #sinDietas>
+      <div class="alert alert-light text-muted">
+        Sin dietas registradas
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- ================= RECINTOS ================= -->
+  <div class="mb-5">
+    <h4 class="text-dark mb-4">
+      <i class="bi bi-house-door me-2"></i> Recintos
+    </h4>
+
+    <div *ngIf="detalle.recinto.length > 0; else sinRecintos">
+      <div *ngFor="let r of detalle.recinto" class="card shadow-sm border-0 rounded-4 mb-3">
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-3"><strong>{{ r.nombre }}</strong></div>
+            <div class="col-md-3">{{ r.tipo }}</div>
+            <div class="col-md-3">Temp: {{ r.temperatura }}</div>
+            <div class="col-md-3">Humedad: {{ r.humedad }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #sinRecintos>
+      <div class="alert alert-light text-muted">
+        Sin recintos registrados
+      </div>
+    </ng-template>
+  </div>
+
+</div>

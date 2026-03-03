@@ -1,0 +1,123 @@
+<div class="container mt-4 d-flex justify-content-center">
+  <div class="card shadow w-75">
+    <div class="card-header bg-primary text-white text-center">
+      <h4 class="mb-0">
+        {{ editMode ? 'Editar Especie' : 'Crear Especie' }}
+      </h4>
+    </div>
+
+    <div class="card-body">
+      <form (ngSubmit)="guardar()" #formEspecie="ngForm">
+
+        <!-- Nombre común -->
+        <div class="mb-3">
+          <label for="nombreComun" class="form-label">Nombre común</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-tag"></i></span>
+            <input type="text"
+                   id="nombreComun"
+                   class="form-control"
+                   [(ngModel)]="especie.nombreComun"
+                   name="nombreComun"
+                   required
+                   #nombreComun="ngModel">
+          </div>
+          <div class="text-danger small" *ngIf="nombreComun.invalid && nombreComun.touched">
+            El nombre común es obligatorio.
+          </div>
+        </div>
+
+        <!-- Nombre científico -->
+        <div class="mb-3">
+          <label for="nombreCientifico" class="form-label">Nombre científico</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-flower1"></i></span>
+            <input type="text"
+                   id="nombreCientifico"
+                   class="form-control"
+                   [(ngModel)]="especie.nombreCientifico"
+                   name="nombreCientifico"
+                   required
+                   #nombreCientifico="ngModel">
+          </div>
+          <div class="text-danger small" *ngIf="nombreCientifico.invalid && nombreCientifico.touched">
+            El nombre científico es obligatorio.
+          </div>
+        </div>
+
+        <!-- Categoría -->
+        <div class="mb-3">
+          <label for="categoria" class="form-label">Categoría</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-list-nested"></i></span>
+            <input type="text"
+                   id="categoria"
+                   class="form-control"
+                   [(ngModel)]="especie.categoria"
+                   name="categoria"
+                   required
+                   #categoria="ngModel">
+          </div>
+          <div class="text-danger small" *ngIf="categoria.invalid && categoria.touched">
+            La categoría es obligatoria.
+          </div>
+        </div>
+
+        <!-- Estado de conservación -->
+        <div class="mb-3">
+          <label for="estadoConservacion" class="form-label">Estado de conservación</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-shield-exclamation"></i></span>
+            <select id="estadoConservacion"
+                    class="form-select"
+                    [(ngModel)]="especie.estadoConservacion"
+                    name="estadoConservacion"
+                    required
+                    #estadoConservacion="ngModel">
+              <option value="">Seleccione...</option>
+              <option value="Estable">Estable</option>
+              <option value="Vulnerable">Vulnerable</option>
+              <option value="En Peligro">En Peligro</option>
+              <option value="Críticamente Amenazada">Críticamente Amenazada</option>
+              <option value="Extinta">Extinta</option>
+            </select>
+          </div>
+          <div class="text-danger small" *ngIf="estadoConservacion.invalid && estadoConservacion.touched">
+            El estado de conservación es obligatorio.
+          </div>
+        </div>
+
+        <!-- Observaciones -->
+        <div class="mb-3">
+          <label for="observaciones" class="form-label">Observaciones</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-journal-text"></i></span>
+            <textarea id="observaciones"
+                      class="form-control"
+                      rows="3"
+                      [(ngModel)]="especie.observaciones"
+                      name="observaciones">
+            </textarea>
+          </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-between">
+          <button type="button"
+                  class="btn btn-secondary"
+                  (click)="cancelar()">
+            <i class="bi bi-arrow-left me-2"></i> Cancelar
+          </button>
+
+          <button type="submit"
+                  class="btn btn-success"
+                  [disabled]="formEspecie.invalid">
+            <i class="bi bi-save me-2"></i>
+            {{ editMode ? 'Actualizar' : 'Guardar' }}
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

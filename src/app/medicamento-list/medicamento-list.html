@@ -1,0 +1,57 @@
+<div class="card mt-4 shadow-sm mx-auto" style="max-width: 90%;">
+  <div class="card-header d-flex justify-content-between align-items-center bg-primary text-white">
+    <h4 class="mb-0">
+      <i class="bi bi-capsule me-2"></i> Medicamentos
+    </h4>
+    <button class="btn btn-light btn-sm" [routerLink]="['/medicamentos/nuevo']">
+      <i class="bi bi-plus-circle me-1"></i> Nuevo Medicamento
+    </button>
+  </div>
+
+  <div class="card-body p-4">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        
+        <thead class="table-primary text-center">
+          <tr>
+            <th><i class="bi bi-hash"></i> ID</th>
+            <th><i class="bi bi-capsule-pill"></i> Nombre</th>
+            <th><i class="bi bi-eyedropper"></i> Dosis</th>
+            <th><i class="bi bi-diagram-3"></i> Vía Administración</th>
+            <th><i class="bi bi-calendar-event"></i> Fecha Administración</th>
+            <th><i class="bi bi-card-text"></i> Observaciones</th>
+            <th><i class="bi bi-journal-medical"></i> Ficha Médica</th>
+            <th><i class="bi bi-gear"></i> Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody class="text-center">
+          <tr *ngFor="let medicamento of medicamentos">
+            
+            <td>{{ medicamento.medicamentoId }}</td>
+            <td>{{ medicamento.nombre }}</td>
+            <td>{{ medicamento.dosis }}</td>
+            <td>{{ medicamento.viaAdministracion }}</td>
+            <td>{{ medicamento.fechaAdministracion }}</td>
+            <td>{{ medicamento.observaciones }}</td>
+            <td>{{ medicamento.fichaMedicaId }}</td>
+
+            <td>
+              <button class="btn btn-outline-primary btn-sm" 
+                      [routerLink]="['/medicamentos/editar', medicamento.medicamentoId]">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+
+              <button class="btn btn-outline-danger btn-sm ms-2" 
+                      (click)="eliminar(medicamento.medicamentoId)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+
+          </tr>
+        </tbody>
+
+      </table>
+    </div>
+  </div>
+</div>

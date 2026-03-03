@@ -1,0 +1,67 @@
+<div class="container mt-4">
+  
+  <!-- Título -->
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">
+      <i class="bi bi-shield-plus text-success"></i> Listado de Vacunas
+    </h2>
+  </div>
+
+  <!-- Botón -->
+  <div class="d-flex justify-content-between mb-3">
+    <button class="btn btn-success shadow-sm"
+            [routerLink]="['/vacunas/nuevo']">
+      <i class="bi bi-plus-circle"></i> Registrar Nueva Vacuna
+    </button>
+  </div>
+
+  <!-- Tabla -->
+  <div class="table-responsive shadow-lg rounded-3">
+    <table class="table table-striped table-hover table-bordered align-middle text-center mb-0">
+      
+      <thead class="table-dark">
+        <tr>
+          <th><i class="bi bi-hash"></i> ID</th>
+          <th><i class="bi bi-shield"></i> Nombre</th>
+          <th><i class="bi bi-upc"></i> Lote</th>
+          <th><i class="bi bi-calendar-check"></i> Fecha Aplicación</th>
+          <th><i class="bi bi-calendar-event"></i> Próxima Aplicación</th>
+          <th><i class="bi bi-card-text"></i> Observaciones</th>
+          <th><i class="bi bi-journal-medical"></i> Ficha Médica</th>
+          <th><i class="bi bi-gear"></i> Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let vacuna of vacunas">
+          
+          <td>{{ vacuna.vacunaId }}</td>
+          <td>{{ vacuna.nombre }}</td>
+          <td>{{ vacuna.lote }}</td>
+          <td>{{ vacuna.fechaAplicacion | date:'dd/MM/yyyy' }}</td>
+          <td>{{ vacuna.proximaAplicacion | date:'dd/MM/yyyy' }}</td>
+          <td>{{ vacuna.observaciones }}</td>
+          <td>{{ vacuna.fichaMedicaId }}</td>
+
+          <td>
+            <div class="btn-group" role="group">
+              
+              <button class="btn btn-primary btn-sm shadow-sm"
+                      [routerLink]="['/vacunas/editar', vacuna.vacunaId]">
+                <i class="bi bi-pencil-square"></i> Editar
+              </button>
+
+              <button class="btn btn-danger btn-sm shadow-sm"
+                      (click)="eliminar(vacuna.vacunaId)">
+                <i class="bi bi-trash"></i> Eliminar
+              </button>
+
+            </div>
+          </td>
+
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+</div>

@@ -1,0 +1,74 @@
+<div class="container mt-4">
+  <!-- Título -->
+  <div class="d-flex align-items-center mb-2">
+    <i class="bi bi-pie-chart-fill text-primary me-2" style="font-size: 1.8rem;"></i>
+    <h2 class="mb-0">Alimentación de Animales</h2>
+  </div>
+  <p class="text-muted mb-4">Visualización detallada de los planes de alimentación para cada animal en el zoológico.</p>
+
+  <!-- Gráficos -->
+  <div class="row mb-4">
+    <!-- Gráfico 1 -->
+    <div class="col-md-8 mb-3">
+      <div class="card shadow-lg border-0 h-100">
+        <div class="card-header bg-primary text-white">
+          <i class="bi bi-graph-up me-2"></i> Distribución por Especie
+        </div>
+        <div class="card-body">
+          <div id="alimentacionEspecie" style="width:100%; min-width:350px; height:320px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gráfico 2 -->
+    <div class="col-md-4 mb-3">
+      <div class="card shadow-lg border-0 h-100 d-flex align-items-center justify-content-center">
+        <div class="card-header bg-success text-white w-100 text-center">
+          <i class="bi bi-activity me-2"></i> Consumo Total
+        </div>
+        <div class="card-body d-flex flex-column align-items-center justify-content-center">
+          <div id="totalAlimentacion" style="width:100%; min-width:200px; height:220px;"></div>
+          <div class="text-center mt-3">
+            <span class="text-success fw-bold" style="font-size: 1.2rem;">
+              <i class="bi bi-arrow-up-right-circle-fill me-1"></i>
+              Semana Actual +{{ variacion }}%
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla -->
+  <div class="card shadow-lg border-0">
+    <div class="card-header bg-secondary text-white">
+      <i class="bi bi-list-ul me-2"></i> Detalles de Alimentación
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th><i class="bi bi-clipboard-heart me-1"></i> Animal</th>
+              <th><i class="bi bi-tree-fill me-1"></i> Especie</th>
+              <th><i class="bi bi-egg-fried me-1"></i> Tipo de Alimento</th>
+              <th><i class="bi bi-basket me-1"></i> Cantidad</th>
+              <th><i class="bi bi-clock me-1"></i> Frecuencia</th>
+              <th><i class="bi bi-calendar-event me-1"></i> Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let d of detalles">
+              <td>{{ d.animal }}</td>
+              <td>{{ d.especie }}</td>
+              <td>{{ d.alimento }}</td>
+              <td>{{ d.cantidad }}</td>
+              <td>{{ d.frecuencia }}</td>
+              <td>{{ d.fecha | date:'shortDate' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

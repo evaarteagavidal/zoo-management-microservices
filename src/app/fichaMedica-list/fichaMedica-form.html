@@ -1,0 +1,111 @@
+<div class="d-flex justify-content-center mt-4">
+  <div class="card shadow-lg" style="max-width: 900px; width: 100%;">
+    
+    <div class="card-header bg-primary text-white d-flex align-items-center">
+      <i class="bi bi-journal-medical me-2"></i>
+      <h4 class="mb-0">
+        {{ editMode ? 'Editar Ficha Médica' : 'Nueva Ficha Médica' }}
+      </h4>
+    </div>
+
+    <div class="card-body">
+      <form (ngSubmit)="guardar()" #fichaForm="ngForm">
+
+        <!-- Datos básicos -->
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label fw-bold">
+              <i class="bi bi-calendar-date me-1"></i> Fecha de Registro
+            </label>
+            <input
+              type="date"
+              class="form-control"
+              [(ngModel)]="ficha.fechaRegistro"
+              name="fechaRegistro"
+              required
+              readonly>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-bold">
+              <i class="bi bi-clipboard2-pulse me-1"></i> Diagnóstico
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="ficha.diagnostico"
+              name="diagnostico"
+              required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-bold">
+              <i class="bi bi-capsule-pill me-1"></i> Tratamiento
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              [(ngModel)]="ficha.tratamiento"
+              name="tratamiento">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-bold">
+              <i class="bi bi-card-text me-1"></i> Observaciones
+            </label>
+            <textarea
+              class="form-control"
+              rows="2"
+              [(ngModel)]="ficha.observaciones"
+              name="observaciones">
+            </textarea>
+          </div>
+
+        </div>
+
+        <!-- IDs numéricos -->
+        <div class="row g-3 mt-3">
+
+          <div class="col-md-6">
+            <label class="form-label fw-bold">
+              <i class="bi bi-person-badge me-1"></i> Empleado ID
+            </label>
+            <input
+              type="number"
+              class="form-control"
+              [(ngModel)]="ficha.empleadoId"
+              name="empleadoId"
+              required>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label fw-bold">
+              <i class="bi bi-github me-1"></i> Animal ID
+            </label>
+            <input
+              type="number"
+              class="form-control"
+              [(ngModel)]="ficha.animalId"
+              name="animalId"
+              required>
+          </div>
+
+        </div>
+
+        <!-- Botones -->
+        <div class="mt-4 d-flex justify-content-end">
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-circle me-1"></i>
+            {{ editMode ? 'Actualizar' : 'Crear' }}
+          </button>
+
+          <button type="button" class="btn btn-secondary ms-2" (click)="cancelar()">
+            <i class="bi bi-x-circle me-1"></i> Cancelar
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

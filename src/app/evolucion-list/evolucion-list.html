@@ -1,0 +1,67 @@
+<div class="card mt-4 shadow">
+  <div class="card-header d-flex justify-content-between align-items-center bg-primary text-white">
+    <h4 class="mb-0">
+      <i class="bi bi-activity me-2"></i> Evoluciones
+    </h4>
+
+    <button class="btn btn-success d-flex align-items-center"
+            [routerLink]="['/evoluciones/nueva']">
+      <i class="bi bi-plus-circle me-2"></i> Nueva Evolución
+    </button>
+  </div>
+
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table table-striped align-middle text-center">
+        <thead class="table-primary">
+          <tr>
+            <th><i class="bi bi-calendar-event me-1"></i> Fecha</th>
+            <th><i class="bi bi-speedometer2 me-1"></i> Peso (kg)</th>
+            <th><i class="bi bi-rulers me-1"></i> Talla (m)</th>
+            <th><i class="bi bi-egg-fried me-1"></i> Alimentación</th>
+            <th><i class="bi bi-emoji-smile me-1"></i> Comportamiento</th>
+            <th><i class="bi bi-paw me-1"></i> ID Animal</th>
+            <th><i class="bi bi-gear me-1"></i> Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let evolucion of evoluciones">
+
+            <td>{{ evolucion.fechaEvolucion }}</td>
+            <td>{{ evolucion.peso }}</td>
+            <td>{{ evolucion.talla }}</td>
+            <td>{{ evolucion.alimentacion }}</td>
+            <td>{{ evolucion.comportamiento }}</td>
+            <td>
+              <span class="badge bg-info">
+                {{ evolucion.animalId }}
+              </span>
+            </td>
+
+            <td>
+              <button class="btn btn-warning btn-sm me-2"
+                      [routerLink]="['/evoluciones/editar', evolucion.evolucionId]">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+
+              <button class="btn btn-danger btn-sm"
+                      (click)="eliminar(evolucion.evolucionId)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+
+          </tr>
+
+          <!-- Si no hay registros -->
+          <tr *ngIf="evoluciones.length === 0">
+            <td colspan="7" class="text-muted py-3">
+              No hay evoluciones registradas.
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

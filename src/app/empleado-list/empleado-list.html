@@ -1,0 +1,75 @@
+<div class="container-fluid mt-4 px-4"> 
+  <!-- Encabezado -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="d-flex align-items-center">
+      <i class="bi bi-people-fill fs-3 text-primary me-2"></i>
+      <h2 class="mb-0">Lista de Empleados</h2>
+    </div>
+    <a class="btn btn-primary d-flex align-items-center shadow-sm" 
+       routerLink="/empleado/nuevo">
+      <i class="bi bi-person-plus me-2"></i> Crear Nuevo Empleado
+    </a>
+  </div>
+
+  <!-- Tabla -->
+  <div class="card shadow-sm rounded-3 border-0">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle">
+          <thead class="table-primary text-center">
+            <tr>
+              <th><i class="bi bi-hash me-1"></i>ID</th>
+              <th><i class="bi bi-person-badge me-1"></i>Nombre</th>
+              <th><i class="bi bi-person-badge-fill me-1"></i>Apellido</th>
+              <th><i class="bi bi-briefcase-fill me-1"></i>Cargo</th>
+              <th><i class="bi bi-award-fill me-1"></i>Especialidad</th>
+              <th><i class="bi bi-telephone-fill me-1"></i>Teléfono</th>
+              <th><i class="bi bi-envelope-fill me-1"></i>Email</th>
+              <th><i class="bi bi-toggle-on me-1"></i>Estado</th>
+              <th><i class="bi bi-calendar-date-fill me-1"></i>Fecha Registro</th>
+              <th class="text-center"><i class="bi bi-gear-fill me-1"></i>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let e of empleados" class="text-center">
+              <td>{{ e.empleadoId }}</td>
+              <td class="fw-semibold">{{ e.nombre }}</td>
+              <td>{{ e.apellido }}</td>
+              <td>
+                <span class="badge bg-info text-dark">
+                  {{ e.cargo }}
+                </span>
+              </td>
+              <td>{{ e.especialidad }}</td>
+              <td>
+                <i class="bi bi-telephone me-1 text-secondary"></i>{{ e.telefono }}
+              </td>
+              <td>
+                <i class="bi bi-envelope me-1 text-secondary"></i>{{ e.email }}
+              </td>
+              <td>
+                <span class="badge px-3 py-2" 
+                      [ngClass]="e.estado === 'Activo' ? 'bg-success' : 'bg-secondary'">
+                  {{ e.estado }}
+                </span>
+              </td>
+              <td>{{ e.fechaRegistro | date:'dd/MM/yyyy' }}</td>
+              <td class="text-center">
+                <div class="d-flex justify-content-center gap-2">
+                  <button class="btn btn-outline-danger btn-sm" 
+                          (click)="eliminar(e.empleadoId)">
+                    <i class="bi bi-trash"></i>
+                  </button>
+                  <a class="btn btn-outline-warning btn-sm" 
+                     [routerLink]="['/empleado/editar', e.empleadoId]">
+                    <i class="bi bi-pencil-square"></i>
+                  </a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

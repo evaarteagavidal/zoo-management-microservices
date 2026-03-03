@@ -1,0 +1,145 @@
+<div class="container my-5" *ngIf="detalle">
+
+  <!-- ================= ENCABEZADO ================= -->
+  <div class="text-center mb-5">
+    <h2 class="fw-bold text-danger">
+      <i class="bi bi-heart-pulse me-2"></i>
+      Ficha Médica - {{ detalle.animalDetalle.animal.nombre }}
+    </h2>
+    <hr class="w-25 mx-auto">
+  </div>
+
+  <!-- ================= DATOS DEL ANIMAL ================= -->
+  <div class="card shadow-sm rounded-4 border-0 mb-5">
+    <div class="card-body">
+      <h4 class="text-primary mb-4">Información del Animal</h4>
+
+      <div class="row g-3">
+        <div class="col-md-3">
+          <strong>Nombre:</strong>
+          {{ detalle.animalDetalle.animal.nombre }}
+        </div>
+
+        <div class="col-md-3">
+          <strong>Sexo:</strong>
+          {{ detalle.animalDetalle.animal.sexo }}
+        </div>
+
+        <div class="col-md-3">
+          <strong>Especie:</strong>
+          {{ detalle.animalDetalle.especie?.nombreComun }}
+        </div>
+
+        <div class="col-md-3">
+          <strong>Estado Conservación:</strong>
+          {{ detalle.animalDetalle.especie?.estadoConservacion }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DATOS DE LA FICHA ================= -->
+  <div class="card shadow-sm rounded-4 border-0 mb-5">
+    <div class="card-body">
+      <h4 class="text-success mb-4">Información Clínica</h4>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Diagnóstico</label>
+        <div class="form-control-plaintext">
+          {{ detalle.fichaMedica.diagnostico }}
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Tratamiento</label>
+        <div class="form-control-plaintext">
+          {{ detalle.fichaMedica.tratamiento }}
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Observaciones</label>
+        <div class="form-control-plaintext">
+          {{ detalle.fichaMedica.observaciones }}
+        </div>
+      </div>
+
+      <div>
+        <label class="form-label fw-semibold">Fecha Registro</label>
+        <div class="form-control-plaintext">
+          {{ detalle.fichaMedica.fechaRegistro | date:'dd/MM/yyyy' }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= VACUNAS ================= -->
+  <div class="mb-5">
+    <h4 class="text-info mb-4">
+      <i class="bi bi-shield-plus me-2"></i> Vacunas
+    </h4>
+
+    <div *ngIf="detalle.vacuna.length > 0; else sinVacunas">
+      <div *ngFor="let v of detalle.vacuna" class="card mb-3 shadow-sm border-0 rounded-4">
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-4"><strong>{{ v.nombre }}</strong></div>
+            <div class="col-md-4">
+              Aplicación: {{ v.fechaAplicacion | date:'dd/MM/yyyy' }}
+            </div>
+            <div class="col-md-4">
+              Próxima: {{ v.proximaAplicacion | date:'dd/MM/yyyy' }}
+            </div>
+            <div class="col-12 text-muted small">
+              {{ v.observaciones }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #sinVacunas>
+      <div class="alert alert-light">Sin vacunas registradas</div>
+    </ng-template>
+  </div>
+
+  <!-- ================= MEDICAMENTOS ================= -->
+  <div class="mb-5">
+    <h4 class="text-warning mb-4">
+      <i class="bi bi-capsule me-2"></i> Medicamentos
+    </h4>
+
+    <div *ngIf="detalle.medicamento.length > 0; else sinMedicamentos">
+      <div *ngFor="let m of detalle.medicamento" class="card mb-3 shadow-sm border-0 rounded-4">
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-md-4"><strong>{{ m.nombre }}</strong></div>
+            <div class="col-md-4">Dosis: {{ m.dosis }}</div>
+            <div class="col-md-4">Vía: {{ m.viaAdministracion }}</div>
+            <div class="col-12 text-muted small">
+              {{ m.observaciones }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #sinMedicamentos>
+      <div class="alert alert-light">Sin medicamentos registrados</div>
+    </ng-template>
+  </div>
+
+  <!-- ================= EMPLEADO ================= -->
+  <div class="card shadow-sm rounded-4 border-0" *ngIf="detalle.empleado">
+    <div class="card-body">
+      <h4 class="text-dark mb-3">
+        <i class="bi bi-person-badge me-2"></i> Profesional Responsable
+      </h4>
+
+      <p>
+        {{ detalle.empleado.nombre }} {{ detalle.empleado.apellido }}
+      </p>
+    </div>
+  </div>
+
+</div>

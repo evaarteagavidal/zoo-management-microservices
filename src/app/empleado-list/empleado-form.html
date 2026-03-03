@@ -1,0 +1,145 @@
+<div class="container mt-4">
+  <div class="card shadow-sm border-0 rounded-3">
+
+    <!-- Encabezado -->
+    <div class="card-header bg-primary text-white d-flex align-items-center">
+      <i class="bi bi-person-badge me-2"></i>
+      <h4 class="mb-0">
+        {{ editMode ? 'Editar Empleado' : 'Crear Empleado' }}
+      </h4>
+    </div>
+
+    <div class="card-body">
+      <!-- Formulario -->
+      <form (ngSubmit)="guardar()" #empleadoForm="ngForm" class="row g-3">
+
+        <!-- Nombre -->
+        <div class="col-md-6">
+          <label class="form-label">
+            <i class="bi bi-person me-1"></i> Nombre
+          </label>
+          <input name="nombre"
+                 [(ngModel)]="empleado.nombre"
+                 class="form-control"
+                 required
+                 #nombre="ngModel">
+          <div class="text-danger small" *ngIf="nombre.invalid && nombre.touched">
+            El nombre es obligatorio
+          </div>
+        </div>
+
+        <!-- Apellido -->
+        <div class="col-md-6">
+          <label class="form-label">
+            <i class="bi bi-person me-1"></i> Apellido
+          </label>
+          <input name="apellido"
+                 [(ngModel)]="empleado.apellido"
+                 class="form-control"
+                 required
+                 #apellido="ngModel">
+          <div class="text-danger small" *ngIf="apellido.invalid && apellido.touched">
+            El apellido es obligatorio
+          </div>
+        </div>
+
+        <!-- Cargo -->
+        <div class="col-md-6">
+          <label class="form-label">
+            <i class="bi bi-briefcase-fill me-1"></i> Cargo
+          </label>
+
+          <select name="cargo"
+                  [(ngModel)]="empleado.cargo"
+                  class="form-select"
+                  required>
+            <option value="">Seleccione un cargo</option>
+            <option value="Veterinario">Veterinario</option>
+            <option value="Limpieza">Limpieza</option>
+            <option value="Cuidador">Cuidador</option>
+          </select>
+        </div>
+
+        <!-- Especialidad -->
+        <div class="col-md-6">
+          <label class="form-label">
+            <i class="bi bi-award-fill me-1"></i> Especialidad
+          </label>
+          <input name="especialidad"
+                 [(ngModel)]="empleado.especialidad"
+                 class="form-control">
+        </div>
+
+        <!-- Teléfono -->
+        <div class="col-md-6">
+          <label class="form-label">
+            <i class="bi bi-telephone-fill me-1"></i> Teléfono
+          </label>
+          <input name="telefono"
+                 [(ngModel)]="empleado.telefono"
+                 class="form-control">
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6">
+          <label class="form-label">
+            <i class="bi bi-envelope-fill me-1"></i> Email
+          </label>
+          <input type="email"
+                 name="email"
+                 [(ngModel)]="empleado.email"
+                 class="form-control"
+                 #email="ngModel">
+          <div class="text-danger small" *ngIf="email.invalid && email.touched">
+            Email inválido
+          </div>
+        </div>
+
+        <!-- Estado -->
+        <div class="col-md-6">
+          <label class="form-label">
+            <i class="bi bi-check2-circle me-1"></i> Estado
+          </label>
+          <select name="estado"
+                  [(ngModel)]="empleado.estado"
+                  class="form-select"
+                  required>
+            <option value="">Seleccione estado</option>
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
+            <option value="Licencia">Licencia</option>
+          </select>
+        </div>
+
+        <!-- Fecha Registro -->
+        <div class="col-md-6">
+          <label class="form-label">
+            <i class="bi bi-calendar-check me-1"></i> Fecha Registro
+          </label>
+          <input type="date"
+                 name="fechaRegistro"
+                 [(ngModel)]="empleado.fechaRegistro"
+                 class="form-control"
+                 disabled>
+        </div>
+
+        <!-- Botones -->
+        <div class="col-12 d-flex justify-content-end mt-3">
+          <button type="submit"
+                  [disabled]="empleadoForm.invalid"
+                  class="btn btn-success me-2 d-flex align-items-center">
+            <i class="bi bi-save me-2"></i>
+            {{ editMode ? 'Actualizar' : 'Guardar' }} Empleado
+          </button>
+
+          <button type="button"
+                  (click)="cancelar()"
+                  class="btn btn-secondary d-flex align-items-center">
+            <i class="bi bi-x-circle me-2"></i> Cancelar
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,115 @@
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+
+      <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+        <!-- Header -->
+        <div class="card-header text-white py-3 px-4"
+             style="background: linear-gradient(135deg, #0d6efd, #0dcaf0);">
+          <h4 class="mb-0 fw-bold d-flex align-items-center">
+            <i class="bi bi-clipboard-plus me-2 fs-4"></i>
+            {{ editMode ? 'Editar Animal' : 'Registrar Animal' }}
+          </h4>
+        </div>
+
+        <div class="card-body p-4">
+          <form (ngSubmit)="guardar()" name="animalForm">
+
+            <div class="row g-4">
+
+              <!-- Nombre -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  <i class="bi bi-tag me-1"></i> Nombre
+                </label>
+                <input name="nombre"
+                       [(ngModel)]="animal.nombre"
+                       class="form-control"
+                       required>
+              </div>
+
+              <!-- Sexo -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  <i class="bi bi-gender-ambiguous me-1"></i> Sexo
+                </label>
+                <select name="sexo"
+                        [(ngModel)]="animal.sexo"
+                        class="form-select"
+                        required>
+                  <option value="">Seleccione</option>
+                  <option value="M">Macho</option>
+                  <option value="H">Hembra</option>
+                </select>
+              </div>
+
+              <!-- Fecha Nacimiento -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  <i class="bi bi-calendar-date me-1"></i> Fecha de nacimiento
+                </label>
+                <input type="date"
+                       name="fechaNacimiento"
+                       [(ngModel)]="animal.fechaNacimiento"
+                       class="form-control"
+                       required>
+              </div>
+
+              <!-- Fecha Registro -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  <i class="bi bi-calendar-check me-1"></i> Fecha de registro
+                </label>
+                <input type="date"
+                       name="fechaRegistro"
+                       [(ngModel)]="animal.fechaRegistro"
+                       class="form-control"
+                       readonly>
+              </div>
+
+              <!-- Especie ID -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">
+                  <i class="bi bi-tree-fill me-1"></i> Especie ID
+                </label>
+                <input type="number"
+                       name="especieId"
+                       [(ngModel)]="animal.especieId"
+                       class="form-control"
+                       min="1"
+                       required>
+              </div>
+
+            </div>
+
+            <!-- Botón -->
+            <div class="d-flex justify-content-end mt-5">
+              <button type="submit"
+                      class="btn btn-gradient px-4 py-2 fw-semibold shadow-sm">
+                <i class="bi bi-save me-2"></i>
+                {{ editMode ? 'Actualizar' : 'Crear' }}
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .btn-gradient {
+    background: linear-gradient(135deg, #198754, #20c997);
+    color: #fff;
+    border: none;
+    border-radius: 0.75rem;
+    transition: all 0.3s ease;
+  }
+  .btn-gradient:hover {
+    background: linear-gradient(135deg, #157347, #198754);
+    transform: translateY(-2px);
+  }
+</style>

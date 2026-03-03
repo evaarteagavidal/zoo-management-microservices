@@ -1,0 +1,93 @@
+<div class="d-flex flex-column" style="min-height: 100vh; background: #f8f9fa;">
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container-fluid">
+      <a class="navbar-brand fw-bold" href="#">ZooSystem</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+              data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" 
+              aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="#"><i class="bi bi-bell"></i> Notificaciones</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#"><i class="bi bi-person-circle"></i> Perfil</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Layout con sidebar -->
+  <div class="d-flex flex-grow-1">
+    <!-- Sidebar -->
+    <nav class="bg-dark text-white p-3 d-flex flex-column shadow" style="width: 240px;">
+      <h5 class="text-center mb-4 border-bottom pb-2">Menú</h5>
+      <ul class="nav flex-column">
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white d-flex align-items-center" routerLink="/dashboard">
+            <i class="bi bi-house me-2"></i> Dashboard
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white d-flex align-items-center" routerLink="/animales">
+            <i class="bi bi-people me-2"></i> Animales
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white d-flex align-items-center" routerLink="/empleado">
+            <i class="bi bi-person me-2"></i> Empleado
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white d-flex align-items-center" routerLink="/vacunas">
+            <i class="bi bi-capsule me-2"></i> Vacunas
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white d-flex align-items-center" routerLink="/recintos">
+            <i class="bi bi-building me-2"></i> Recintos
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white d-flex align-items-center" routerLink="/dietas">
+            <i class="bi bi-basket me-2"></i> Dietas
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white d-flex align-items-center" routerLink="/fichaMedica">
+            <i class="bi bi-clipboard2-pulse me-2"></i> Ficha Médica
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white d-flex align-items-center" routerLink="/especies">
+            <i class="bi bi-tree me-2"></i> Especies
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white d-flex align-items-center" routerLink="/evoluciones">
+            <i class="bi bi-graph-up-arrow me-2"></i> Evoluciones
+          </a>
+        </li>
+        <li class="nav-item mb-2">
+          <a class="nav-link text-white d-flex align-items-center" routerLink="/medicamentos">
+            <i class="bi bi-capsule-pill me-2"></i> Medicamentos
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="flex-grow-1 p-4">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3 mt-auto shadow-lg">
+    <p class="mb-0">© 2025 ZooSystem | Todos los derechos reservados</p>
+  </footer>
+</div>

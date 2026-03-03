@@ -1,0 +1,78 @@
+<div class="d-flex justify-content-center mt-4">
+  <div class="card shadow-lg border-0 w-50">
+    <div class="card-header bg-primary text-white">
+      <h4 class="mb-0">
+        <i class="bi bi-clipboard-plus me-2"></i>
+        {{ editMode ? 'Editar Dieta' : 'Nueva Dieta' }}
+      </h4>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="guardar()" name="dietaForm">
+        
+        <!-- Alimento -->
+        <div class="mb-3">
+          <label for="alimento" class="form-label">Alimento</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-egg-fried"></i></span>
+            <input type="text" id="alimento" class="form-control" 
+                   [(ngModel)]="dieta.alimento" name="alimento" required>
+          </div>
+        </div>
+
+        <!-- Cantidad -->
+        <div class="mb-3">
+          <label for="cantidad" class="form-label">Cantidad</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-basket"></i></span>
+            <input type="text" id="cantidad" class="form-control" 
+                   [(ngModel)]="dieta.cantidad" name="cantidad" required>
+          </div>
+        </div>
+
+        <!-- Frecuencia -->
+        <div class="mb-3">
+          <label for="frecuencia" class="form-label">Frecuencia</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-clock"></i></span>
+            <input type="text" id="frecuencia" class="form-control" 
+                   [(ngModel)]="dieta.frecuencia" name="frecuencia" required>
+          </div>
+        </div>
+
+        <!-- Fecha Registro -->
+        <div class="mb-3">
+          <label for="fechaRegistro" class="form-label">Fecha Registro</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
+            <input type="date" id="fechaRegistro" class="form-control" 
+                   [(ngModel)]="dieta.fechaRegistro" name="fechaRegistro" required readonly>
+          </div>
+        </div>
+
+        <!-- Animal -->
+        <div class="mb-3">
+          <label for="animalId" class="form-label">ID Animal</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-clipboard-heart"></i></span>
+            <input type="number" id="animalId" class="form-control"
+                  [(ngModel)]="dieta.animalId"
+                  name="animalId" required
+                  placeholder="Ingrese el ID del animal">
+          </div>
+        </div>
+
+        <!-- Botones -->
+        <div class="d-flex justify-content-end">
+          <button type="submit" class="btn btn-success">
+            <i class="bi bi-check-circle me-1"></i> 
+            {{ editMode ? 'Actualizar' : 'Crear' }}
+          </button>
+          <button type="button" class="btn btn-secondary ms-2" (click)="cancelar()">
+            <i class="bi bi-x-circle me-1"></i> Cancelar
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
