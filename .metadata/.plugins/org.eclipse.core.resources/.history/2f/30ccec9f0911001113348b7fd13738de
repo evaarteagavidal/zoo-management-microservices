@@ -1,0 +1,24 @@
+/*package cibertec.pe.feignclient;
+
+import java.util.List;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import cibertec.pe.entity.Empleado;
+
+@FeignClient( name = "Empleado-Service", url = "http://localhost:9009")
+public interface EmpleadoFeignClient {
+	
+	@GetMapping("/api/empleado/findEmpleado/{id}")
+	Empleado obtenerEmpleado(@PathVariable int id);
+
+	@GetMapping("/api/empleado/listByRol/{rol}")
+	List<Empleado> listarPorRol(@PathVariable String rol);
+	
+	@GetMapping("/api/empleado/veterinariosDisponibles")
+	List<Empleado> veterinariosDisponibles();
+	
+}
+*/

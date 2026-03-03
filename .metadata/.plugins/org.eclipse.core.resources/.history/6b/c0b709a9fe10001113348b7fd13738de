@@ -1,0 +1,16 @@
+package cibertec.pe.feignclient;
+
+import java.util.List;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+
+@FeignClient(name = "Fauna-Service", url = "http://localhost:9004")
+public interface DietaFeignClient {
+	
+	@GetMapping("/api/medicamento/listByFichaMedica/{fichaMedicaId}")
+    List<Dieta> listarPorFicha(@PathVariable Integer fichaMedicaId);
+	
+}

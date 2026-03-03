@@ -1,0 +1,16 @@
+package cibertec.pe.model;
+
+import java.util.List;
+
+import cibertec.pe.entity.Medicamento;
+import cibertec.pe.entity.Vacuna;
+
+public class FichaRegistroCompleto {
+
+    private FichaMedica fichaMedica;
+
+    private List<Vacuna> vacunas;
+
+    private List<Medicamento> medicamentos;
+
+}

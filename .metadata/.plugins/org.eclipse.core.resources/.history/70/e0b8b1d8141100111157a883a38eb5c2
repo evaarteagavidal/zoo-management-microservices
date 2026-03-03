@@ -1,0 +1,30 @@
+package cibertec.pe.model;
+
+public class AnimalDetalle {
+
+    private Animal animal;
+    private Especie especie;
+    private Evolucion evolucion;
+    
+	public Animal getAnimal() {
+		return animal;
+	}
+	public void setAnimal(Animal animal) {
+		this.animal = animal;
+	}
+	public Especie getEspecie() {
+		return especie;
+	}
+	public void setEspecie(Especie especie) {
+		this.especie = especie;
+	}
+	public Evolucion getEvolucion() {
+		return evolucion;
+	}
+	public void setEvolucion(Evolucion evolucion) {
+		this.evolucion = evolucion;
+	}
+
+    
+    
+}

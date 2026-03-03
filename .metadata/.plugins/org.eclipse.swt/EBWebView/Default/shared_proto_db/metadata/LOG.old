@@ -1,0 +1,4 @@
+2026/02/28-06:28:11.522 7098 Reusing MANIFEST E:\Zoo System\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\shared_proto_db\metadata/MANIFEST-000001
+2026/02/28-06:28:11.522 7098 Recovering log #3
+2026/02/28-06:28:11.522 7098 (ignoring error) E:\Zoo System\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\shared_proto_db\metadata/000003.log: dropping 973 bytes; Corruption: checksum mismatch
+2026/02/28-06:28:11.523 7098 Reusing old log E:\Zoo System\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\shared_proto_db\metadata/000003.log 

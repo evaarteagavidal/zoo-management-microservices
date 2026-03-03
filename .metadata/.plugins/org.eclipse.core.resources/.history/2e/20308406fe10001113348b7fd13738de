@@ -1,0 +1,24 @@
+package cibertec.pe.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import cibertec.pe.entity.RegistroFichaVeterinario;
+import cibertec.pe.model.FichaMedica;
+import cibertec.pe.model.FichaMedicaDetalle;
+
+
+public interface IFichaMedicaService {
+	
+	public List<FichaMedica> listarFichasMedicas();
+	public Optional<FichaMedica> buscarFichaMedica(int id);
+	public FichaMedica crearFichaMedica(FichaMedica fichaMedica);
+	public String editarFichaMedica(int id, FichaMedica fichaMedica);
+	public void eliminarFichaMedica(int id);
+	
+	FichaMedicaDetalle obtenerFichaConAnimal(Integer fichaId);
+	
+	FichaMedica registrarFichaConVeterinario(RegistroFichaVeterinario ficha);
+	
+	
+}

@@ -1,0 +1,31 @@
+package cibertec.pe;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
+import org.springframework.context.ConfigurableApplicationContext;
+
+import cibertec.pe.service.AnimalImplement;
+import cibertec.pe.service.EspecieImplement;
+import cibertec.pe.service.EvolucionImplement;
+import jakarta.xml.ws.Endpoint;
+
+@SpringBootApplication
+@EnableDiscoveryClient
+public class FaunaServiceApplication {
+
+	public static void main(String[] args) {
+		ConfigurableApplicationContext context = 
+		SpringApplication.run(FaunaServiceApplication.class, args);
+		EspecieImplement serviceEsp = context.getBean(EspecieImplement.class);
+		EvolucionImplement serviceEvo = context.getBean(EvolucionImplement.class);
+		AnimalImplement serviceAnm = context.getBean(AnimalImplement.class);
+		
+		Endpoint.publish("http://localhost:8085/ws/esp", serviceEsp);
+		Endpoint.publish("http://localhost:8086/ws/evo", serviceEvo);
+		Endpoint.publish("http://localhost:8087/ws/anm", serviceAnm);
+		
+		System.out.println("Fauna Service is running...");
+	}
+
+}
