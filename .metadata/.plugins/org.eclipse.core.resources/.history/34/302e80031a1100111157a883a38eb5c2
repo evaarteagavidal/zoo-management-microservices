@@ -1,0 +1,16 @@
+package cibertec.pe.feignclient;
+
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+import cibertec.pe.entity.Dieta;
+
+
+@FeignClient(name = "Dieta-Service", url = "http://localhost:9007")
+public interface DietaFeignClient {
+	
+	@GetMapping("/api/dieta/listByAnimal/{animalId}")
+    Dieta listarPorAnimal(@PathVariable Integer animalId);
+	
+}

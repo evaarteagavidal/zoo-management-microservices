@@ -1,0 +1,9 @@
+public class FichaRegistroCompleto {
+
+    private FichaMedica fichaMedica;
+
+    private List<Vacuna> vacunas;
+
+    private List<Medicamento> medicamentos;
+
+}

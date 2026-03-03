@@ -1,0 +1,154 @@
+services:
+
+  # 🔥 Base de datos
+  mysql:
+    image: mysql:8
+    container_name: mysql-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: mysql
+      MYSQL_DATABASE: bd_zoosystem
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - zoo-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 🔥 Eureka
+  eureka-server:
+    build: ../EUREKA-Server
+    container_name: eureka-server
+    ports:
+      - "8761:8761"
+    networks:
+      - zoo-network
+
+  # 🔥 Config Server
+  config-service:
+    build: ../Config-Service
+    container_name: config-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      - eureka-server
+    networks:
+      - zoo-network
+
+  # 🔥 API Gateway
+  gateway-service:
+    build: ../GATEWAY-Service
+    container_name: gateway-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - eureka-server
+      - config-service
+    networks:
+      - zoo-network
+
+  # 🔥 Microservicios
+  dieta-service:
+    build: ../Dieta-Service
+    container_name: dieta-service
+    ports:
+      - "9007:9007"
+      - "8090:8090"
+    depends_on:
+      - mysql
+      - eureka-server
+      - config-service
+    networks:
+      - zoo-network
+
+  empleado-service:
+    build: ../Empleado-Service
+    container_name: empleado-service
+    ports:
+      - "9009:9009"
+      - "8091:8091"
+    depends_on:
+      - mysql
+      - eureka-server
+      - config-service
+    networks:
+      - zoo-network
+
+  recinto-service:
+    build: ../Recinto-Service
+    container_name: recinto-service
+    ports:
+      - "9005:9005"
+      - "8092:8092"
+    depends_on:
+      - mysql
+      - eureka-server
+      - config-service
+    networks:
+      - zoo-network
+
+  fauna-service:
+    build: ../Fauna-Service
+    container_name: fauna-service
+    ports:
+      - "9004:9004"
+      - "8085:8085"
+      - "8086:8086"
+      - "8087:8087"
+    depends_on:
+      - mysql
+      - eureka-server
+      - config-service
+    networks:
+      - zoo-network
+
+  medicamento-service:
+    build: ../Medicamento-Service
+    container_name: medicamento-service
+    ports:
+      - "9003:9003"
+      - "8089:8089"
+    depends_on:
+      - mysql
+      - eureka-server
+      - config-service
+    networks:
+      - zoo-network
+
+  vacuna-service:
+    build: ../Vacuna-Service
+    container_name: vacuna-service
+    ports:
+      - "9002:9002"
+      - "8084:8084"
+    depends_on:
+      - mysql
+      - eureka-server
+      - config-service
+    networks:
+      - zoo-network
+
+  fichamedica-service:
+    build: ../FichaMedica-service
+    container_name: fichaMedica-service
+    ports:
+      - "9006:9006"
+      - "8088:8088"
+    depends_on:
+      - mysql
+      - eureka-server
+      - config-service
+    networks:
+      - zoo-network
+
+
+networks:
+  zoo-network:
+
+volumes:
+  mysql-data:

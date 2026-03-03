@@ -1,0 +1,15 @@
+package cibertec.pe.entity;
+
+import java.time.LocalDate;
+
+public class Dieta {
+	
+	private int dietaId;
+	private String alimento;
+	private String cantidad;
+	private String frecuencia;
+	private LocalDate fechaRegistro = LocalDate.now();
+	
+	private int personalId;
+
+}

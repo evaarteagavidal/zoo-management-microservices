@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;Empleado.java&apos; to &apos;Veterinary-Service/src/main/java/cibertec.pe.entity&apos;&#x0D;&#x0A;- Original project: &apos;Empleado-Service&apos;&#x0D;&#x0A;- Destination element: &apos;Veterinary-Service/src/main/java/cibertec.pe.entity&apos;&#x0D;&#x0A;- Original element: &apos;cibertec.pe.model.Empleado.java&apos;" description="Copy compilation unit" destination="=Veterinary-Service/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;cibertec.pe.entity" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;cibertec.pe.model{Empleado.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1771364479801" units="1" version="1.0"/>
+</session>

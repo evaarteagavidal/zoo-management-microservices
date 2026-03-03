@@ -1,0 +1,8 @@
+package cibertec.pe.model;
+
+public class AnimalRegistroCompleto {
+	public static void main(String[] args) {
+		
+	}
+}
+

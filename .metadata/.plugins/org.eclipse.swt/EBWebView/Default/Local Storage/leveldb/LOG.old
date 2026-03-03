@@ -1,0 +1,4 @@
+2026/02/28-06:28:11.540 13e4 Reusing MANIFEST E:\Zoo System\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Local Storage\leveldb/MANIFEST-000001
+2026/02/28-06:28:11.559 13e4 Recovering log #3
+2026/02/28-06:28:11.560 13e4 (ignoring error) E:\Zoo System\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Local Storage\leveldb/000003.log: dropping 1895 bytes; Corruption: checksum mismatch
+2026/02/28-06:28:11.562 13e4 Reusing old log E:\Zoo System\.metadata\.plugins\org.eclipse.swt\EBWebView\Default\Local Storage\leveldb/000003.log 

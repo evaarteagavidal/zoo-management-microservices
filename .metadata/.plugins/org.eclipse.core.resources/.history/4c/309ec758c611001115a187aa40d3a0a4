@@ -1,0 +1,8 @@
+package cibertec.pe.model;
+
+public class FichaRegistroCompleto {
+	public static void main(String[] args) {
+		
+	}
+}
+

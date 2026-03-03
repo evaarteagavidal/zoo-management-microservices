@@ -1,0 +1,50 @@
+package cibertec.pe.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import cibertec.pe.model.Dieta;
+import cibertec.pe.repository.IDietaRepository;
+
+@Service
+public class DietaImplement implements IDietaService{
+
+	@Autowired
+	private IDietaRepository dietaRepo;
+	
+	@Override
+	public List<Dieta> listarDieta() {
+		return dietaRepo.findAll();
+	}
+
+	@Override
+	public Optional<Dieta> buscarDieta(int id) {
+		return dietaRepo.findById(id);
+	}
+
+	@Override
+	public Dieta crearDieta(Dieta dieta) {
+		return dietaRepo.save(dieta);
+	}
+
+	@Override
+	public String editarDieta(int id, Dieta dieta) {
+		Dieta dt = dietaRepo.findById(id).get();
+		if( dt != null) {
+			dt.setAlimento(dieta.getAlimento());
+			dt.setCantidad(dieta.getCantidad());
+			dt.setFrecuencia(dieta.getFrecuencia());
+			dt.setPersonalId(dieta.getPersonalId());
+			dietaRepo.save(dt);
+			return "Dieta editada correctamente";
+		} else return "Error";
+	}
+
+	@Override
+	public void eliminarDieta(int id) {
+		dietaRepo.deleteById(id);
+	}
+}
